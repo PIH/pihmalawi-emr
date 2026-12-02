@@ -143,6 +143,7 @@ public class PihMalawiConfigConstants {
     public static final String ENCOUNTERTYPE_PDC_HOSPITALIZATION_HISTORY_UUID = "1b78a770-4d28-11ec-81d3-0242ac130003";
     public static final String ENCOUNTERTYPE_VISION_TEST_UUID = "5595afb1-93fb-4620-bd6d-9f509acfddde";
     public static final String ENCOUNTERTYPE_HEARING_TEST_UUID = "4dae2743-e48e-4232-bf4e-d6c7ed7fad81";
+    public static final String ENCOUNTERTYPE_MDAT_ASSESSMENT_UUID = "b2d7f930-b249-4289-a8e7-ddcf3168dd1d";
     public static final String ENCOUNTERTYPE_RADIOLOGY_SCREENING_UUID = "5e46e6fa-1d33-44f7-88f5-38d4d8dbe0c2";
     public static final String ENCOUNTERTYPE_PDC_COMPLICATIONS_UUID = "98f13fb0-5024-11ec-bf63-0242ac130002";
     public static final String ENCOUNTERTYPE_PDC_TRISOMY21_LAB_TESTS_UUID = "B1DA5916-FAEF-4A8C-A799-949C0BC8D2C6";

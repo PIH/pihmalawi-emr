@@ -1,0 +1,206 @@
+<htmlform
+        htmlformUuid="ebfeaa91-f4fe-465e-a1a2-89bb52dd18a9"
+        formUuid="9ea9aca9-0c6e-4ae0-8a3d-6b3e7113037b"
+        formName="PDC MDAT Assessment"
+        formDescription="Malawi Developmental Assessment Tool (MDAT) assessment"
+        formVersion="1.0"
+        formEncounterType="b2d7f930-b249-4289-a8e7-ddcf3168dd1d"
+        formPublished="false"
+        formRetired="false"
+>
+
+
+    <macros>
+        <macro key="ageAtAssessment" value="2912caf0-71d6-4929-98ca-e3d27ebe97a0" />
+        <macro key="socialDomain" value="65667ff6-977f-11e1-8993-905e29aff6c1" />
+        <macro key="languageDomain" value="65667ef2-977f-11e1-8993-905e29aff6c1" />
+        <macro key="fineMotorDomain" value="65667dee-977f-11e1-8993-905e29aff6c1" />
+        <macro key="grossMotorDomain" value="65667ce0-977f-11e1-8993-905e29aff6c1" />
+        <macro key="pass" value="20f6787b-3f0e-4c98-91c2-ee34f771f3ff" />
+        <macro key="fail" value="a2a69a69-ecc7-450f-952e-bc8830aaabe7" />
+        <macro key="yesAnswer" value="65576354-977f-11e1-8993-905e29aff6c1" />
+        <macro key="noAnswer" value="6557646c-977f-11e1-8993-905e29aff6c1" />
+        <macro key="referralSet" value="a4dfe545-8a85-41ca-ac47-b372b681391f" />
+        <macro key="referredOut" value="da88696b-bf1d-4a31-b49d-997326e4a777" />
+        <macro key="sourceOfRefSet" value="b5346c8a-246c-46aa-bce5-17a77534bc30" />
+        <macro key="otherNoneCodedText" value="d57e3a20-5802-11e6-8b77-86f30ca893d3" />
+        <macro key="nenoLocations" expression="fn.globalProperty('pihmalawi.systemLocationsTag')"/>
+    </macros>
+
+    <!-- Flowsheet table view -->
+    <ifMode mode="VIEW" include="true">
+
+        <table class="visit-table data-entry-table">
+            <thead class="visit-table-header">
+                <tr>
+                    <th colspan="8">MDAT Assessment</th>
+                </tr>
+                <tr>
+                    <th>Visit Date</th>
+                    <th>Age at<br/>Assessment<br/>(months)</th>
+                    <th>Social</th>
+                    <th>Language</th>
+                    <th>Fine Motor</th>
+                    <th>Gross Motor</th>
+                    <th>Referred</th>
+                    <th>If Referred Out</th>
+                </tr>
+            </thead>
+            <tbody class="visit-table-body">
+                <tr class="visit-table-row">
+                    <td class="nowrap visit-date">
+                        <!-- Encounter Date -->
+                        <encounterDate/>
+                    </td>
+                    <td>
+                        <!-- Age at assessment (months) -->
+                        <obs conceptId="$ageAtAssessment"/>
+                    </td>
+                    <td>
+                        <!-- Social domain -->
+                        <obs conceptId="$socialDomain"
+                             answerConceptIds="$pass,$fail"
+                             answerLabels="Passed,Failed" style="radio" />
+                    </td>
+                    <td>
+                        <!-- Language domain -->
+                        <obs conceptId="$languageDomain"
+                             answerConceptIds="$pass,$fail"
+                             answerLabels="Passed,Failed" style="radio" />
+                    </td>
+                    <td>
+                        <!-- Fine motor domain -->
+                        <obs conceptId="$fineMotorDomain"
+                             answerConceptIds="$pass,$fail"
+                             answerLabels="Passed,Failed" style="radio" />
+                    </td>
+                    <td>
+                        <!-- Gross motor domain -->
+                        <obs conceptId="$grossMotorDomain"
+                             answerConceptIds="$pass,$fail"
+                             answerLabels="Passed,Failed" style="radio" />
+                    </td>
+                    <td>
+                        <!-- Referred -->
+                        <obsgroup groupingConceptId="$referralSet">
+                            <obs conceptId="$referredOut"
+                                 style="radio"
+                                 answerConceptIds="$yesAnswer,$noAnswer"
+                                 answerLabels="Yes,No" />
+                            <br />
+                            <b>Specify:</b><obs conceptId="$otherNoneCodedText" style="textarea" cols="30"/>
+                        </obsgroup>
+                    </td>
+                    <td>
+                        <!-- If Referred Out (place) -->
+                        <obsgroup groupingConceptId="$sourceOfRefSet">
+                            <obs conceptId="$otherNoneCodedText" style="textarea" cols="30"/>
+                        </obsgroup>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </ifMode>
+
+    <!-- Data entry view -->
+    <ifMode mode="VIEW" include="false">
+
+        <h4 style="font-style: italic;">
+            <b>PDC MDAT Assessment</b>
+            <span style="padding-left:50px;">Version 1</span>
+            <span id="patientUuid" style="display:none"><lookup expression="patient.uuid"/></span>
+            <span style="padding-left:50px;">
+                <b style="padding-right:10px;">PDC Reg no: </b>
+                <b>
+                    <lookup complexExpression="#foreach( $id in $patientIdentifiers.get(&quot;PDC Identifier&quot;) ) $!id #end" />
+                </b>
+            </span>
+        </h4>
+
+        <span style="display:none">
+            <encounterProvider default="c4f0fc3c-2695-102d-b4c2-001d929acb54"/>
+        </span> <!-- Set provider to a default as not used -->
+
+        <table class="visit-edit-table">
+            <tr>
+                <th>Visit Date</th>
+                <td>
+                    <encounterDate/>
+                    <span id="visitDateError" class="error field-error" style="display:none;color: rgb(255, 0, 0);"></span>
+                </td>
+            </tr>
+            <tr>
+                <th>Location</th>
+                <td>
+                    <encounterLocation id="visitLocation" tags="$nenoLocations"/>
+                </td>
+            </tr>
+            <tr>
+                <th>Age at Assessment (months)</th>
+                <td>
+                    <obs conceptId="$ageAtAssessment"/>
+                </td>
+            </tr>
+            <tr>
+                <th>Social Domain</th>
+                <td>
+                    <obs conceptId="$socialDomain"
+                         answerConceptIds="$pass,$fail"
+                         answerLabels="Passed,Failed" style="radio" />
+                </td>
+            </tr>
+            <tr>
+                <th>Language Domain</th>
+                <td>
+                    <obs conceptId="$languageDomain"
+                         answerConceptIds="$pass,$fail"
+                         answerLabels="Passed,Failed" style="radio" />
+                </td>
+            </tr>
+            <tr>
+                <th>Fine Motor Domain</th>
+                <td>
+                    <obs conceptId="$fineMotorDomain"
+                         answerConceptIds="$pass,$fail"
+                         answerLabels="Passed,Failed" style="radio" />
+                </td>
+            </tr>
+            <tr>
+                <th>Gross Motor Domain</th>
+                <td>
+                    <obs conceptId="$grossMotorDomain"
+                         answerConceptIds="$pass,$fail"
+                         answerLabels="Passed,Failed" style="radio" />
+                </td>
+            </tr>
+            <tr>
+                <th>Referred</th>
+                <td>
+                    <obsgroup groupingConceptId="$referralSet">
+                        <obs conceptId="$referredOut"
+                             style="radio"
+                             answerConceptIds="$yesAnswer,$noAnswer"
+                             answerLabels="Yes,No" />
+                        <br />
+                        <br />
+                        <b>Specify:</b><obs conceptId="$otherNoneCodedText" style="textarea" cols="60"/>
+                    </obsgroup>
+                </td>
+            </tr>
+            <tr>
+                <th>If Referred Out</th>
+                <td>
+                    <obsgroup groupingConceptId="$sourceOfRefSet">
+                        <obs conceptId="$otherNoneCodedText" style="textarea" cols="60"/>
+                    </obsgroup>
+                </td>
+            </tr>
+        </table>
+
+        <submit/>
+
+    </ifMode>
+
+
+</htmlform>

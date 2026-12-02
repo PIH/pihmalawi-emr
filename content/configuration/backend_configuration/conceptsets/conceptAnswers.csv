@@ -4992,6 +4992,8 @@ Fever trigger,No,2,q-and-a
 Fever trigger,Unknown,3,q-and-a
 Fine motor skills evaluation,Normal,5052,q-and-a
 Fine motor skills evaluation,Abnormal,5053,q-and-a
+Fine motor skills evaluation,Pass,1,q-and-a
+Fine motor skills evaluation,Fail,2,q-and-a
 First positive HIV test type,HIV DNA polymerase chain reaction,8728,q-and-a
 First positive HIV test type,"HIV rapid test, qualitative",8729,q-and-a
 First positive HIV test type,Unknown,9182,q-and-a
@@ -5107,6 +5109,8 @@ Greater Than or equal to,No,2,q-and-a
 Greater Than or equal to,Unknown,3,q-and-a
 Gross motor skills evaluation,Normal,5050,q-and-a
 Gross motor skills evaluation,Abnormal,5051,q-and-a
+Gross motor skills evaluation,Pass,1,q-and-a
+Gross motor skills evaluation,Fail,2,q-and-a
 Group Counselling,Yes,1,q-and-a
 Group Counselling,No,2,q-and-a
 Group Session,Yes,1,q-and-a
@@ -5805,6 +5809,8 @@ Land ownership,Unknown,3743,q-and-a
 Land ownership,Yes,3744,q-and-a
 Language development evaluation,Normal,5054,q-and-a
 Language development evaluation,Abnormal,5055,q-and-a
+Language development evaluation,Pass,1,q-and-a
+Language development evaluation,Fail,2,q-and-a
 Large tongue,Yes,1,q-and-a
 Large tongue,No,2,q-and-a
 Large tongue,Unknown,3,q-and-a
@@ -8617,6 +8623,8 @@ Smoking tobacco daily,No,8814,q-and-a
 Smoking tobacco daily,Yes,8815,q-and-a
 Social skills evaluation,Normal,5056,q-and-a
 Social skills evaluation,Abnormal,5057,q-and-a
+Social skills evaluation,Pass,1,q-and-a
+Social skills evaluation,Fail,2,q-and-a
 Social support from teen club,Yes,1,q-and-a
 Social support from teen club,No,2,q-and-a
 Social support referrals,Nutritional support referral,4946,q-and-a
