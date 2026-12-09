@@ -22,6 +22,7 @@ jobs:
         with:
           repository: PIH/openmrs-contrib-distro-tools
           path: .openmrs-contrib-distro-tools
+          ref: UHM-3175
 
       - name: Add distro-tools bin to PATH
         run: echo "${{ github.workspace }}/.openmrs-contrib-distro-tools/bin" >> "$GITHUB_PATH"
