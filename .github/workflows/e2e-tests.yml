@@ -9,6 +9,10 @@ jobs:
     if: github.repository_owner == 'PIH'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        db_image_tag: ['5.6', '8.4']
     steps:
       - name: Check out pihmalawi-emr
         uses: actions/checkout@v4
@@ -18,9 +22,20 @@ jobs:
         with:
           repository: PIH/openmrs-contrib-distro-tools
           path: .openmrs-contrib-distro-tools
+          ref: UHM-3175
 
       - name: Add distro-tools bin to PATH
         run: echo "${{ github.workspace }}/.openmrs-contrib-distro-tools/bin" >> "$GITHUB_PATH"
+
+      # An 8.x server needs the options in mysql-8.4.env (the one copy). Going into GITHUB_ENV, the create step
+      # captures them into the instance env like its other OPENMRS_DB_OPT_ settings.
+      - name: Add MySQL 8.4 server options
+        env:
+          DB_IMAGE_TAG: ${{ matrix.db_image_tag }}
+        run: |
+          case "$DB_IMAGE_TAG" in
+            8.*) grep '^OPENMRS_DB_OPT_' .openmrs-contrib-distro-tools/services/openmrs-db/mysql-8.4.env >> "$GITHUB_ENV" ;;
+          esac
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
@@ -35,11 +50,12 @@ jobs:
       - name: Create ephemeral instance
         env:
           OPENMRS_IMAGE_NAME: partnersinhealth/pihmalawi-emr
+          OPENMRS_DB_IMAGE_TAG: ${{ matrix.db_image_tag }}
           PETL_IMAGE_NAME: partnersinhealth/apzu-etl
           PETL_FULL_REFRESH_JOBS: refresh-mysql-reporting.yml
           PETL_MYSQL_PASSWORD: openmrs
           PETL_MYSQL_REPORTING_DATABASE: openmrs_warehouse
-          OMRS_EXTRA_pihmalawi_warehouse_connection_url: "jdbc:mysql://openmrs-db:3306/openmrs_warehouse?autoReconnect=true&useUnicode=true&characterEncoding=UTF-8"
+          OMRS_EXTRA_pihmalawi_warehouse_connection_url: "jdbc:mysql://openmrs-db:3306/openmrs_warehouse?autoReconnect=true&useUnicode=true&characterEncoding=UTF-8&allowPublicKeyRetrieval=true"
           OMRS_EXTRA_pihmalawi_warehouse_connection_username: petl
           OMRS_EXTRA_pihmalawi_warehouse_connection_password: openmrs
         run: openmrs-docker e2e-malawi create --services=openmrs-db,openmrs,petl
@@ -79,6 +95,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-report
+          name: e2e-report-mysql${{ matrix.db_image_tag }}
           path: e2e/playwright-report/
           retention-days: 1
