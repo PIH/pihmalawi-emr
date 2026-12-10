@@ -58,7 +58,7 @@
 		<registrationappVersion>1.29.0</registrationappVersion>
 		<registrationcoreVersion>1.13.0</registrationcoreVersion>
 		<reportingcompatibilityVersion>3.0.0</reportingcompatibilityVersion>
-		<reportingVersion>2.2.0</reportingVersion>
+		<reportingVersion>2.3.0-SNAPSHOT</reportingVersion>
 		<reportingrestVersion>2.1.0</reportingrestVersion>
 		<reportinguiVersion>1.14.0</reportinguiVersion>
 		<serializationxstreamVersion>0.3.0</serializationxstreamVersion>
