@@ -26,14 +26,15 @@ jobs:
       - name: Add distro-tools bin to PATH
         run: echo "${{ github.workspace }}/.openmrs-contrib-distro-tools/bin" >> "$GITHUB_PATH"
 
-      # An 8.x server needs the options in mysql-8.4.env (the one copy). Going into GITHUB_ENV, the create step
-      # captures them into the instance env like its other OPENMRS_DB_OPT_ settings.
+      # An 8.4 server needs the options in distro-tools' utils/lib/mysql/8.4.options (the one copy), prefixed
+      # OPENMRS_DB_OPT_, as its smoke-test workflow does; no other version has a tested set. Going into GITHUB_ENV,
+      # the create step captures them into the instance env like its other OPENMRS_DB_OPT_ settings.
       - name: Add MySQL 8.4 server options
         env:
           DB_IMAGE_TAG: ${{ matrix.db_image_tag }}
         run: |
           case "$DB_IMAGE_TAG" in
-            8.*) grep '^OPENMRS_DB_OPT_' .openmrs-contrib-distro-tools/services/openmrs-db/mysql-8.4.env >> "$GITHUB_ENV" ;;
+            8.4|8.4.*|8.4-*) sed -n 's/^[a-z]/OPENMRS_DB_OPT_&/p' .openmrs-contrib-distro-tools/utils/lib/mysql/8.4.options >> "$GITHUB_ENV" ;;
           esac
 
       - name: Log in to Docker Hub
