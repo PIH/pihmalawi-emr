@@ -3,6 +3,14 @@
   "backendDependencies": {
     "webservices.rest": ">=2.2.0"
   },
+  "pages": [
+    {
+      "component": "printSummaryPage",
+      "route": "pihmalawi-summary",
+      "online": true,
+      "offline": false
+    }
+  ],
   "extensions": [
     {
       "name": "emastercards-summary-dashboard",
@@ -192,6 +200,22 @@
       "component": "systemAdministrationAppMenuLink",
       "privileges": [
         "View Administration Functions"
+      ]
+    },
+    {
+      "name": "pihmalawi-print-hiv-summary-action",
+      "slot": "patient-actions-slot",
+      "component": "hivSummaryActionButton",
+      "privileges": [
+        "View clinical data"
+      ]
+    },
+    {
+      "name": "pihmalawi-print-ncd-summary-action",
+      "slot": "patient-actions-slot",
+      "component": "ncdSummaryActionButton",
+      "privileges": [
+        "View clinical data"
       ]
     }
   ],

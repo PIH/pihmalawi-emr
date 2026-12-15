@@ -14,6 +14,7 @@ import {
   ReportsAppMenuLink,
   SystemAdministrationAppMenuLink,
 } from './home/home-links.component';
+import { HivSummaryAction, NcdSummaryAction } from './print-summary/print-summary-actions.component';
 
 const moduleName = '@pihmalawi/esm-emastercards-app';
 
@@ -262,3 +263,10 @@ export const cohortBuilderAppMenuLink = getSyncLifecycle(CohortBuilderAppMenuLin
 export const dictionaryAppMenuLink = getSyncLifecycle(DictionaryAppMenuLink, options);
 
 export const systemAdministrationAppMenuLink = getSyncLifecycle(SystemAdministrationAppMenuLink, options);
+
+/** The printable HIV and NCD summaries of the legacy patient dashboard, opened from the patient banner's Actions menu */
+export const printSummaryPage = getAsyncLifecycle(() => import('./print-summary/print-summary-page.component'), options);
+
+export const hivSummaryActionButton = getSyncLifecycle(HivSummaryAction, options);
+
+export const ncdSummaryActionButton = getSyncLifecycle(NcdSummaryAction, options);

@@ -1,0 +1,231 @@
+@use '@carbon/colors';
+@use '@carbon/layout';
+@use '@carbon/type';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: layout.$spacing-05;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: layout.$spacing-06 layout.$spacing-05;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: layout.$spacing-03;
+}
+
+.sheet {
+  background: $ui-02;
+  border: 1px solid colors.$gray-20;
+  padding: layout.$spacing-07;
+  display: flex;
+  flex-direction: column;
+  gap: layout.$spacing-06;
+}
+
+.sheetHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: layout.$spacing-05;
+  border-bottom: 2px solid colors.$gray-100;
+  padding-bottom: layout.$spacing-04;
+}
+
+.kind {
+  @include type.type-style('label-02');
+  color: $text-02;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.name {
+  @include type.type-style('heading-05');
+  margin: 0;
+}
+
+.identifier {
+  @include type.type-style('body-01');
+  color: $text-02;
+}
+
+.printed {
+  @include type.type-style('body-compact-01');
+  color: $text-02;
+  text-align: right;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: layout.$spacing-06;
+
+  .row {
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+  }
+}
+
+.stacked {
+  display: flex;
+  flex-direction: column;
+  gap: layout.$spacing-05;
+}
+
+.sectionTitle,
+.subTitle {
+  break-after: avoid;
+}
+
+.sectionTitle {
+  @include type.type-style('heading-compact-02');
+  margin: 0 0 layout.$spacing-03;
+  padding-bottom: layout.$spacing-02;
+  border-bottom: 1px solid colors.$gray-30;
+}
+
+.subTitle {
+  @include type.type-style('heading-compact-01');
+  margin: 0 0 layout.$spacing-02;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr) auto;
+  gap: layout.$spacing-03;
+  padding: layout.$spacing-02 0;
+  @include type.type-style('body-compact-01');
+}
+
+.label {
+  color: $text-02;
+}
+
+.value {
+  color: colors.$gray-100;
+}
+
+.rowAlert {
+  text-align: right;
+}
+
+.alert {
+  color: colors.$red-60;
+  font-weight: 600;
+}
+
+.plainList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  @include type.type-style('body-compact-01');
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  @include type.type-style('body-compact-01');
+
+  th,
+  td {
+    text-align: left;
+    padding: layout.$spacing-02 layout.$spacing-03;
+    border-bottom: 1px solid colors.$gray-20;
+    vertical-align: top;
+  }
+
+  th {
+    @include type.type-style('heading-compact-01');
+    background: colors.$gray-10;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+}
+
+.date {
+  white-space: nowrap;
+}
+
+.diagnosisSections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: layout.$spacing-06;
+}
+
+.trend {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(10rem, 1fr);
+  gap: layout.$spacing-06;
+  align-items: start;
+}
+
+.chart {
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+}
+
+.axis {
+  stroke: colors.$gray-70;
+  stroke-width: 1;
+}
+
+.gridLine {
+  stroke: colors.$gray-20;
+  stroke-width: 1;
+}
+
+.tick {
+  font-size: 11px;
+  fill: colors.$gray-70;
+}
+
+.line {
+  fill: none;
+  stroke: colors.$gray-100;
+  stroke-width: 2;
+}
+
+.point {
+  fill: colors.$gray-100;
+}
+
+@media print {
+  :global(#omrs-top-nav-app-container),
+  :global(#omrs-left-nav-container),
+  :global(#omrs-workspaces-container),
+  .toolbar {
+    display: none !important;
+  }
+
+  // the other apps on the page, such as the implementer tools' toggle button
+  :global(#omrs-apps-container) > :not(:has(.page)) {
+    display: none !important;
+  }
+
+  :global(#omrs-apps-container) {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .sheet {
+    border: none;
+    padding: 0;
+    background: none;
+  }
+}
+
+@page {
+  size: portrait;
+  margin: 1.5cm;
+}
