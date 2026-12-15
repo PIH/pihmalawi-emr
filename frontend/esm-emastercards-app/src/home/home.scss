@@ -1,0 +1,94 @@
+@use '@carbon/colors';
+@use '@carbon/layout';
+@use '@carbon/type';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: layout.$spacing-06;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: layout.$spacing-07 layout.$spacing-06;
+}
+
+.pageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: layout.$spacing-03;
+}
+
+.title {
+  @include type.type-style('heading-05');
+  margin: 0;
+}
+
+.searchForm {
+  display: flex;
+  align-items: flex-end;
+
+  :global(.cds--search) {
+    flex: 1 1 auto;
+  }
+}
+
+.helper {
+  @include type.type-style('helper-text-01');
+  color: $text-02;
+  margin-top: -(layout.$spacing-05);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: layout.$spacing-05;
+  margin-bottom: layout.$spacing-04;
+
+  .sectionTitle {
+    margin: 0;
+  }
+}
+
+.sectionTitle {
+  @include type.type-style('heading-compact-02');
+  margin: 0 0 layout.$spacing-04;
+}
+
+.loading {
+  width: auto;
+}
+
+.empty {
+  @include type.type-style('body-compact-01');
+  color: $text-02;
+}
+
+.results {
+  background: $ui-02;
+  padding: layout.$spacing-05;
+}
+
+.patientLink {
+  font-weight: 600;
+}
+
+.deadTag {
+  margin-left: layout.$spacing-03;
+}
+
+.identifiers {
+  list-style: none;
+  margin: 0;
+  padding: layout.$spacing-02 0;
+}
+
+.identifierType {
+  @include type.type-style('label-01');
+  color: $text-02;
+}
+
+.identifier {
+  @include type.type-style('code-02');
+}

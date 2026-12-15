@@ -35,7 +35,7 @@
     "extensionSlots": {
       "homepage-dashboard-slot": {
         "order": [
-          "home-widget-db-link",
+          "pihmalawi-home-patients-dashboard-link",
           "audit-dashboard-link"
         ]
       }
@@ -99,7 +99,7 @@
       "src": "${openmrsSpaBase}/pih_apzu_logo_white.png",
       "alt": "Abwenzi Pa Za Umoyo",
       "name": "Abwenzi Pa Za Umoyo",
-      "link": "${openmrsBase}/findPatient.htm"
+      "link": "${openmrsSpaBase}/home"
     },
     "extensionSlots": {
       "app-menu-slot": {
@@ -108,16 +108,18 @@
           "forms-app-link",
           "offline-tools-link",
           "system-administration-app-menu-link"
+        ],
+        "order": [
+          "pihmalawi-home-app-menu-link",
+          "pihmalawi-reports-app-menu-link",
+          "pihmalawi-cohort-builder-app-menu-link",
+          "pihmalawi-dictionary-app-menu-link",
+          "pihmalawi-system-administration-app-menu-link"
         ]
       },
       "top-nav-actions-slot": {
         "remove": [
           "implementer-tools-button"
-        ]
-      },
-      "top-nav-app-menu-slot": {
-        "remove": [
-          "app-menu-button"
         ]
       },
       "user-panel-slot": {
@@ -133,6 +135,9 @@
     "Brand color #3": "#D87100"
   },
   "@openmrs/esm-patient-search-app": {
+    "search": {
+      "showRecentlySearchedPatients": true
+    },
     "extensionSlots": {
       "start-visit-button-slot2": {
         "remove": [
