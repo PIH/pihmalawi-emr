@@ -141,6 +141,58 @@
       "name": "pihmalawi-banner-address",
       "slot": "patient-banner-bottom-slot",
       "component": "bannerAddress"
+    },
+    {
+      "name": "pihmalawi-home-patients-dashboard-link",
+      "slot": "homepage-dashboard-slot",
+      "component": "homePatientsDashboardLink",
+      "meta": {
+        "name": "patients",
+        "slot": "pihmalawi-home-patients-dashboard-slot",
+        "title": "Find a patient"
+      }
+    },
+    {
+      "name": "pihmalawi-home-patients-dashboard",
+      "slot": "pihmalawi-home-patients-dashboard-slot",
+      "component": "homePatientsDashboard"
+    },
+    {
+      "name": "pihmalawi-home-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "homeAppMenuLink"
+    },
+    {
+      "name": "pihmalawi-reports-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "reportsAppMenuLink",
+      "privileges": [
+        "View Reports"
+      ]
+    },
+    {
+      "name": "pihmalawi-cohort-builder-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "cohortBuilderAppMenuLink",
+      "privileges": [
+        "View Patient Cohorts"
+      ]
+    },
+    {
+      "name": "pihmalawi-dictionary-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "dictionaryAppMenuLink",
+      "privileges": [
+        "View Concepts"
+      ]
+    },
+    {
+      "name": "pihmalawi-system-administration-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "systemAdministrationAppMenuLink",
+      "privileges": [
+        "View Administration Functions"
+      ]
     }
   ],
   "workspaces2": [

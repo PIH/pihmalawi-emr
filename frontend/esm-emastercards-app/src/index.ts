@@ -6,6 +6,14 @@ import mentalHealthDashboardLinkComponent from './mental-health/mental-health-da
 import chronicCareDashboardLinkComponent from './chronic-care/chronic-care-dashboard-link.component';
 import pdcDashboardLinkComponent from './pdc/pdc-dashboard-link.component';
 import { configSchema } from './config-schema';
+import {
+  CohortBuilderAppMenuLink,
+  DictionaryAppMenuLink,
+  HomeAppMenuLink,
+  HomePatientsDashboardLink,
+  ReportsAppMenuLink,
+  SystemAdministrationAppMenuLink,
+} from './home/home-links.component';
 
 const moduleName = '@pihmalawi/esm-emastercards-app';
 
@@ -238,3 +246,19 @@ export const bannerProgramTags = getAsyncLifecycle(() => import('./banner/progra
 
 /** After the identifiers in the chart's banner, the patient's village and traditional authority */
 export const bannerAddress = getAsyncLifecycle(() => import('./banner/patient-address.extension'), options);
+
+/** The home page's Find a patient dashboard, and its entry in the home app's navigation */
+export const homePatientsDashboardLink = getSyncLifecycle(HomePatientsDashboardLink, options);
+
+export const homePatientsDashboard = getAsyncLifecycle(() => import('./home/patient-search-home.component'), options);
+
+/** The app menu's entries: O3 home, and the legacy pages O3 has no replacement for yet. The admin pages are in System administration. */
+export const homeAppMenuLink = getSyncLifecycle(HomeAppMenuLink, options);
+
+export const reportsAppMenuLink = getSyncLifecycle(ReportsAppMenuLink, options);
+
+export const cohortBuilderAppMenuLink = getSyncLifecycle(CohortBuilderAppMenuLink, options);
+
+export const dictionaryAppMenuLink = getSyncLifecycle(DictionaryAppMenuLink, options);
+
+export const systemAdministrationAppMenuLink = getSyncLifecycle(SystemAdministrationAppMenuLink, options);
