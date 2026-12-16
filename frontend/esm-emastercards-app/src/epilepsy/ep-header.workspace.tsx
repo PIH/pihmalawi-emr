@@ -203,7 +203,7 @@ const EpHeaderWorkspace: React.FC<Workspace2DefinitionProps<EpHeaderWorkspacePro
                 <dd>{chws.length ? chws.join(', ') : '–'}</dd>
               </div>
             </dl>
-            <ConfigurableLink to={`\${openmrsSpaBase}patient/${patientUuid}/edit`}>
+            <ConfigurableLink to={`\${openmrsSpaBase}/patient/${patientUuid}/edit`}>
               {t('editDemographics', 'Edit name, address and other details in registration')}
             </ConfigurableLink>
           </section>
