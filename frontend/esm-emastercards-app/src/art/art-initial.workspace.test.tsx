@@ -197,7 +197,7 @@ describe('ArtInitialWorkspace', () => {
     renderPanel('patientGuardian');
     expect(screen.getByRole('link', { name: /Edit name, address and other details/ })).toHaveAttribute(
       'href',
-      expect.stringContaining('patient/p1/edit'),
+      expect.stringMatching(/\/spa\/patient\/p1\/edit$/),
     );
   });
 
